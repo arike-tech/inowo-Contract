@@ -4825,3 +4825,56 @@ fn test_update_tier_price_decrease_and_increase_both_persist() {
     // The other tier is not affected by either update.
     assert_eq!(client.get_tiers(&event_id).get(1).unwrap().price, 50_000_000);
 }
+
+// ─── is_ticket_valid ─────────────────────────────────────────────────────────
+
+#[test]
+fn test_is_ticket_valid_returns_true_for_fresh_ticket() {
+    let env = Env::default();
+    env.mock_all_auths();
+
+    let (_, token_admin, _, client) = setup(&env);
+    let organizer = Address::generate(&env);
+    let buyer = Address::generate(&env);
+    token_admin.mint(&buyer, &10_000_000_i128);
+
+    let event_id = create_test_event(&env, &client, &organizer);
+    let ticket_id = client.buy_ticket(&buyer, &event_id, &0);
+
+    assert!(client.is_ticket_valid(&event_id, &ticket_id));
+}
+
+#[test]
+fn test_is_ticket_valid_returns_false_for_redeemed_ticket() {
+    let env = Env::default();
+    env.mock_all_auths();
+
+    let (_, token_admin, _, client) = setup(&env);
+    let organizer = Address::generate(&env);
+    let buyer = Address::generate(&env);
+    token_admin.mint(&buyer, &10_000_000_i128);
+
+    let event_id = create_test_event(&env, &client, &organizer);
+    let ticket_id = client.buy_ticket(&buyer, &event_id, &0);
+    client.redeem_ticket(&organizer, &event_id, &ticket_id);
+
+    assert!(!client.is_ticket_valid(&event_id, &ticket_id));
+}
+
+#[test]
+fn test_is_ticket_valid_returns_false_for_refunded_ticket() {
+    let env = Env::default();
+    env.mock_all_auths();
+
+    let (_, token_admin, _, client) = setup(&env);
+    let organizer = Address::generate(&env);
+    let buyer = Address::generate(&env);
+    token_admin.mint(&buyer, &10_000_000_i128);
+
+    let event_id = create_test_event(&env, &client, &organizer);
+    let ticket_id = client.buy_ticket(&buyer, &event_id, &0);
+    client.cancel_event(&organizer, &event_id);
+    client.refund_ticket(&buyer, &event_id, &ticket_id);
+
+    assert!(!client.is_ticket_valid(&event_id, &ticket_id));
+}

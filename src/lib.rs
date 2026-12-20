@@ -1410,6 +1410,14 @@ impl InowoContract {
         load_tiers(&env, event_id)
     }
 
+    /// Returns `true` if the ticket exists, has not been redeemed, and has not
+    /// been refunded — i.e. it is still usable for entry.
+    pub fn is_ticket_valid(env: Env, event_id: u32, ticket_id: u32) -> Result<bool, Error> {
+        require_event_exists(&env, event_id)?;
+        let ticket = load_ticket(&env, event_id, ticket_id)?;
+        Ok(!ticket.redeemed && !ticket.refunded)
+    }
+
     pub fn get_ticket(env: Env, event_id: u32, ticket_id: u32) -> Result<Ticket, Error> {
         require_event_exists(&env, event_id)?;
         load_ticket(&env, event_id, ticket_id)
