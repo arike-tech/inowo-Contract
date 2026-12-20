@@ -43,8 +43,8 @@ Inowo is in early development on Stellar testnet. Here is exactly what exists to
 | Feature | Description |
 |---------|-------------|
 | Event creation | Organizer creates an event with a funding goal, a funding deadline, and multiple ticket tiers (price + supply cap) |
-| Sponsorship | Sponsors contribute USDC; each contribution is recorded publicly |
-| Ticket purchase | Attendees buy tickets in USDC; each ticket is an on-chain ownership record |
+| Sponsorship | Sponsors contribute USDC; each contribution is recorded publicly, and contributions stop at the funding goal so the event cannot raise beyond its target |
+| Ticket purchase | Attendees buy tickets in USDC; each ticket is an on-chain ownership record, and ticket sales share the funding-goal cap with sponsorships |
 | Check-in | Organizer redeems a ticket at the door; a ticket can only be redeemed once |
 | Ticket transfer | The owner of an unused ticket can transfer it to another address while the event is active; the new owner inherits check-in and the right to a refund |
 | End event | Organizer closes an event, stopping further sales and sponsorships |
@@ -169,6 +169,13 @@ scripts/seed-testnet.sh <contract-id> [key-alias]    # key must hold ≥ 18.5 te
 |---|---|
 | Contract | [`CCWFDV2MIDV7QOEUJNZDFRRJY75O7S65JPVJ2S2WNARJ4INEMDTCNOPV`](https://stellar.expert/explorer/testnet/contract/CCWFDV2MIDV7QOEUJNZDFRRJY75O7S65JPVJ2S2WNARJ4INEMDTCNOPV) |
 | USDC token | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` — Circle's testnet USDC |
+
+### Mainnet deployment
+
+| | Address |
+|---|---|
+| Contract | _Not yet deployed_ |
+| USDC token | _Verify and record the official mainnet USDC contract before deployment_ |
 
 Get testnet USDC for your own account from [faucet.circle.com](https://faucet.circle.com) (choose Stellar), after adding a USDC trustline to issuer `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`.
 
